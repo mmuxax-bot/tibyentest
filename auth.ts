@@ -1,0 +1,6 @@
+import {cookies} from "next/headers"; import {jwtVerify,SignJWT} from "jose"; import {db} from "./db";
+const secret=new TextEncoder().encode(process.env.AUTH_SECRET||"dev-only-change-me");
+export async function session(){const c=await cookies();const t=c.get("tibyan_session")?.value;if(!t)return null;try{const {payload}=await jwtVerify(t,secret);return typeof payload.uid==="string"?await db.user.findUnique({where:{id:payload.uid}}):null}catch{return null}}
+export async function loginCookie(uid:string){const token=await new SignJWT({uid}).setProtectedHeader({alg:"HS256"}).setIssuedAt().setExpirationTime("7d").sign(secret);const c=await cookies();c.set("tibyan_session",token,{httpOnly:true,sameSite:"lax",secure:process.env.NODE_ENV==="production",maxAge:60*60*24*7,path:"/"})}
+export async function logoutCookie(){const c=await cookies();c.delete("tibyan_session")}
+export async function requireRole(roles:string[]){const u=await session();if(!u||!roles.includes(u.role))throw new Error("UNAUTHORIZED");return u}

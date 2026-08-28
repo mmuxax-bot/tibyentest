@@ -1,0 +1,1 @@
+import {z} from "zod"; export const loginSchema=z.object({studentId:z.string().min(1),password:z.string().min(1)}); export const gradeSchema=z.object({studentId:z.string(),subjectId:z.string(),score:z.number().min(0).max(100)});

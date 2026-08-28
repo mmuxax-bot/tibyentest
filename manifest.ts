@@ -1,0 +1,1 @@
+import type {MetadataRoute} from "next"; export default function manifest():MetadataRoute.Manifest{return {name:"TİBYAN Akademiyası",short_name:"TİBYAN",description:"TİBYAN Akademiyası tələbə idarəetmə sistemi",start_url:"/",display:"standalone",background_color:"#F7F4EC",theme_color:"#0F2C3F",icons:[]};}
